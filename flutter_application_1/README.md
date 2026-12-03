@@ -1,6 +1,5 @@
 # flutter_application_1
 
-A new Flutter project.
-Laboratory Discussion: Discuss how you integrate the Image to the newsfeed_card.dart and make it dynamic whether it has image or not.
-- To integrate images into newsfeed_card.dart, I added a boolean hasImage variable which defaults to false and an optional imagePath string to the NewsFeedCard constructor so each post can accept its own image file. Inside the card's Column, I used a conditional statement (if (hasImage) or a ternary operator) to check if the post has a photo—if it's true, it displays the Image.asset widget properly fitted to the card, and if it's false, it hides the image space so text-only posts don't have awkward blank gaps.
+Discuss how you manage to do the posts and the notification efficiently. Also, how you’ve accomplished the enhancement states the challenges and how you address them. 
 
+In this activity, I improved my Flutter social media application by creating a notification screen using reusable widgets and dynamic lists. I added 10 posts and 20 notifications with different details and dates. I also updated the AppBar, BottomNavigationBar, application name, and color palette. One challenge was organizing and displaying multiple posts and notifications. I addressed this by separating the components into Dart files and testing the application. Overall, this activity improved my understanding of Flutter widgets, dynamic lists, and UI customization.

@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'screens/home_screen.dart';
 import 'screens/newsfeed_screen.dart';
+import 'screens/notification_screen.dart' as notifications;
+import 'screens/profile_screen.dart';
 
 void main() => runApp(const PenamanteFacebook());
 
@@ -23,6 +25,8 @@ class PenamanteFacebook extends StatelessWidget {
           initialRoute: '/home',
           routes: {
             '/newsfeed': (context) => const NewsFeedScreen(),
+            '/notifications': (context) => const notifications.NotificationsScreen(),
+            '/profile': (context) => const ProfileScreen(),
             '/home': (context) => const HomeScreen(),
           },
         );

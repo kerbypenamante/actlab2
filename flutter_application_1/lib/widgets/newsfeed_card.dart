@@ -3,13 +3,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'custom_text.dart';
 
-class NewsFeedCard extends StatelessWidget {
+class NewsFeedCard extends StatefulWidget {
   final String userName;
   final String postContent;
   final String date;
   final int numOfLikes;
   final bool hasImage;
   final String profileImage;
+  final String? postImage;
 
   const NewsFeedCard({
     super.key,
@@ -19,7 +20,29 @@ class NewsFeedCard extends StatelessWidget {
     this.hasImage = false,
     required this.profileImage,
     required this.date,
+    this.postImage,
   });
+
+  @override
+  State<NewsFeedCard> createState() => _NewsFeedCardState();
+}
+
+class _NewsFeedCardState extends State<NewsFeedCard> {
+  late int _likes;
+  bool _isLiked = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _likes = widget.numOfLikes;
+  }
+
+  void _toggleLike() {
+    setState(() {
+      _isLiked = !_isLiked;
+      _likes += _isLiked ? 1 : -1;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -35,41 +58,31 @@ class NewsFeedCard extends StatelessWidget {
               children: [
                 ClipOval(
                   child: Image.asset(
-                    profileImage,
+                    widget.profileImage,
                     width: ScreenUtil().setWidth(40),
                     height: ScreenUtil().setHeight(40),
                     fit: BoxFit.cover,
                   ),
                 ),
-                SizedBox(
-                  width: ScreenUtil().setWidth(10),
-                ),
+                SizedBox(width: ScreenUtil().setWidth(10)),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     CustomFont(
-                      text: userName,
+                      text: widget.userName,
                       fontSize: ScreenUtil().setSp(15),
                       color: Colors.black,
                       fontWeight: FontWeight.bold,
                     ),
                     Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         CustomFont(
-                          text: date,
+                          text: widget.date,
                           fontSize: ScreenUtil().setSp(12),
                           color: Colors.grey,
                         ),
-                        SizedBox(
-                          width: ScreenUtil().setWidth(3),
-                        ),
-                        Icon(
-                          Icons.public,
-                          color: Colors.grey,
-                          size: ScreenUtil().setSp(15),
-                        ),
+                        SizedBox(width: ScreenUtil().setWidth(3)),
+                        Icon(Icons.public, color: Colors.grey, size: ScreenUtil().setSp(15)),
                       ],
                     ),
                   ],
@@ -79,47 +92,40 @@ class NewsFeedCard extends StatelessWidget {
               ],
             ),
             SizedBox(height: ScreenUtil().setHeight(5)),
-            // Post Content
             CustomFont(
-              text: postContent,
+              text: widget.postContent,
               fontSize: ScreenUtil().setSp(12),
               color: Colors.black,
             ),
             SizedBox(height: ScreenUtil().setHeight(5)),
-            hasImage
-                ? ClipRRect(
-                    borderRadius: BorderRadius.circular(ScreenUtil().setSp(8)),
-                    child: Image.asset(
-                      'assets/fonts/icons/images/lebron.webp',
-                      height: ScreenUtil().setHeight(220),
-                      width: double.infinity,
-                      fit: BoxFit.cover,
-                    ),
-                  )
-                : SizedBox(
-                    height: ScreenUtil().setHeight(1),
-                  ),
+            if (widget.hasImage && widget.postImage != null)
+              ClipRRect(
+                borderRadius: BorderRadius.circular(ScreenUtil().setSp(8)),
+                child: Image.asset(
+                  widget.postImage!,
+                  height: ScreenUtil().setHeight(220),
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                ),
+              ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 TextButton.icon(
-                  onPressed: () {},
-                  icon: const Icon(
+                  onPressed: _toggleLike,
+                  icon: Icon(
                     Icons.thumb_up,
-                    color: fbDarkPrimary,
+                    color: _isLiked ? fbPrimary : fbDarkPrimary,
                   ),
                   label: CustomFont(
-                    text: numOfLikes.toString(),
+                    text: _likes.toString(),
                     fontSize: ScreenUtil().setSp(12),
-                    color: fbDarkPrimary,
+                    color: _isLiked ? fbPrimary : fbDarkPrimary,
                   ),
                 ),
                 TextButton.icon(
                   onPressed: () {},
-                  icon: const Icon(
-                    Icons.comment,
-                    color: fbDarkPrimary,
-                  ),
+                  icon: const Icon(Icons.comment, color: fbDarkPrimary),
                   label: CustomFont(
                     text: 'Comment',
                     fontSize: ScreenUtil().setSp(12),
@@ -128,10 +134,7 @@ class NewsFeedCard extends StatelessWidget {
                 ),
                 TextButton.icon(
                   onPressed: () {},
-                  icon: const Icon(
-                    Icons.redo,
-                    color: fbDarkPrimary,
-                  ),
+                  icon: const Icon(Icons.redo, color: fbDarkPrimary),
                   label: CustomFont(
                     text: 'Share',
                     fontSize: ScreenUtil().setSp(12),
@@ -139,41 +142,6 @@ class NewsFeedCard extends StatelessWidget {
                   ),
                 ),
               ],
-            ),
-            Row(
-              children: [
-                const Icon(Icons.person),
-                SizedBox(
-                  width: ScreenUtil().setWidth(10),
-                ),
-                Expanded(
-                  child: Container(
-                    padding: EdgeInsets.fromLTRB(ScreenUtil().setSp(10), 0, 0, 0),
-                    alignment: Alignment.centerLeft,
-                    height: ScreenUtil().setHeight(25),
-                    decoration: BoxDecoration(
-                      color: Colors.grey[200],
-                      borderRadius: BorderRadius.all(
-                        Radius.circular(ScreenUtil().setSp(10)),
-                      ),
-                    ),
-                    child: CustomFont(
-                      text: 'Write a comment...',
-                      fontSize: ScreenUtil().setSp(11),
-                      color: Colors.grey,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            SizedBox(
-              height: ScreenUtil().setHeight(10),
-            ),
-            CustomFont(
-              text: 'View comments',
-              fontSize: ScreenUtil().setSp(12),
-              fontWeight: FontWeight.bold,
-              color: Colors.black,
             ),
           ],
         ),

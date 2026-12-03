@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
-import '../screens/newsfeed_screen.dart';
 import '../widgets/custom_text.dart';
+import 'newsfeed_screen.dart';
+import 'notification_screen.dart' as notifications;
+import 'profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -36,17 +38,19 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: PageView(
         controller: _pageController,
-        children: const <Widget>[
-          NewsFeedScreen(),
-          Center(child: Text('No notifications')),
-        ],
         onPageChanged: (page) {
           setState(() {
             _selectedIndex = page;
           });
         },
+        children: const <Widget>[
+          NewsFeedScreen(),
+          notifications.NotificationsScreen(),
+          ProfileScreen(),
+        ],
       ),
       bottomNavigationBar: BottomNavigationBar(
+        type: BottomNavigationBarType.fixed,
         showSelectedLabels: false,
         showUnselectedLabels: false,
         onTap: _onTappedBar,
@@ -56,6 +60,10 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: Icon(Icons.notifications),
             label: 'Notifications',
           ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person),
+            label: 'Profile',
+          ),
         ],
         selectedItemColor: fbPrimary,
         currentIndex: _selectedIndex,
@@ -64,9 +72,10 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _onTappedBar(int value) {
-    setState(() {
-      _selectedIndex = value;
-    });
-    _pageController.jumpToPage(value);
+    _pageController.animateToPage(
+      value,
+      duration: const Duration(milliseconds: 250),
+      curve: Curves.easeInOut,
+    );
   }
 }
